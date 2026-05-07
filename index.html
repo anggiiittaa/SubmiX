@@ -21,10 +21,8 @@
         </div>
         <span class="brand-name">Kumpul<span class="brand-dot">.in</span></span>
       </div>
-      <div class="nav-links">
-        <button class="logout-btn" onclick="logout()">Keluar</button>
-      </div>
       <div class="nav-user">
+        <button class="logout-btn" onclick="logout()">Keluar</button>
         <div class="nav-user-info">
           <span id="nav-username" class="nav-name">Azarine</span>
           <span id="nav-role" class="nav-role">mahasiswa</span>
@@ -98,6 +96,7 @@
         document.getElementById('dashboard-dosen').style.display = '';
         renderDosenDashboard();
       }
+      startLiveClock(state.role);
     }
   </script>
 </body>

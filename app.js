@@ -111,6 +111,11 @@ function formatDatetime(isoStr) {
   return d.toLocaleString('id-ID', { day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' });
 }
 
+function formatDateOnly(dateInput) {
+  const d = new Date(dateInput);
+  return d.toLocaleDateString('id-ID', { day: '2-digit', month: 'long', year: 'numeric' });
+}
+
 function formatTime(d) {
   return d.toTimeString().slice(0, 8);
 }
@@ -144,6 +149,18 @@ function setUserFromRole(role, email = state.user.email) {
 }
 
 // ===================== AUTH =====================
+function startLiveClock(role) {
+  if (state.clockTimer) clearInterval(state.clockTimer);
+  if (role !== 'mahasiswa') return;
+
+  state.clockTimer = setInterval(() => {
+    const dateEl = document.getElementById('clock-date');
+    const liveEl = document.getElementById('clock-live');
+    if (dateEl) dateEl.textContent = formatDateOnly(new Date());
+    if (liveEl) liveEl.textContent = formatTime(new Date());
+  }, 1000);
+}
+
 function login(role, email) {
   setUserFromRole(role, email);
   state.isLoggedIn = true;
@@ -176,14 +193,8 @@ function login(role, email) {
     renderDosenDashboard();
   }
 
-  // Start clock
-  if (state.clockTimer) clearInterval(state.clockTimer);
-  if (role === 'mahasiswa') {
-    state.clockTimer = setInterval(() => {
-      const el = document.getElementById('clock-display');
-      if (el) el.textContent = formatTime(new Date());
-    }, 1000);
-  }
+  // Start clock for mahasiswa
+  startLiveClock(role);
 
   showToast(`Berhasil masuk sebagai ${role === 'dosen' ? 'Dosen' : 'Mahasiswa'}`, 'success');
 }
@@ -279,7 +290,10 @@ function renderMahasiswaDashboard() {
           </div>
           <div class="clock-chip">
             <span class="clock-icon">⏰</span>
-            <span id="clock-display">${formatTime(new Date())}</span>
+            <div class="clock-meta">
+              <span id="clock-live">${formatTime(new Date())}</span>
+              <span id="clock-date">${formatDateOnly(new Date())}</span>
+            </div>
           </div>
         </div>
 
@@ -438,6 +452,7 @@ function renderTaskCard(task) {
   const status = getTaskStatus(task.deadline);
   const statusClass = status === 'H-1' ? 'H1' : status;
   const xpLabel = status === 'Early' ? '(+15XP)' : status === 'H-1' ? '(+10XP)' : status === 'Deadline' ? '(+5XP)' : '(-15XP)';
+  const deadlineLabel = formatDateOnly(task.deadline);
 
   return `
     <div class="task-card" id="card-${task.id}">
@@ -450,7 +465,7 @@ function renderTaskCard(task) {
           <div class="task-title">${task.title}</div>
           <div class="task-desc">${task.description || ''}</div>
           <div class="task-chips">
-            <div class="task-chip">📅 Deadline: ${formatRelativeTime(task.deadline)}</div>
+            <div class="task-chip">📅 Deadline: ${deadlineLabel}</div>
             <div class="task-chip">👥 ${task.submissions} sudah mengumpulkan</div>
           </div>
         </div>
@@ -469,7 +484,7 @@ function renderTaskCard(task) {
             disabled
             onclick="handleSubmit('${task.id}')"
           >
-            ${status === 'Late' ? 'Locked 🔒' : 'Kumpulkan ✓'}
+            Kumpulkan ✓
           </button>
         </div>
       </div>
@@ -493,12 +508,13 @@ function handleFileSelect(taskId, file) {
       <div class="upload-cancel" onclick="cancelFile('${taskId}'); event.stopPropagation();">Batal</div>
     `;
   }
+
   if (uploadArea) uploadArea.classList.add('has-file');
 
-  if (submitBtn && status !== 'Late') {
+  if (submitBtn) {
     submitBtn.className = 'submit-btn active';
     submitBtn.disabled = false;
-    submitBtn.innerHTML = 'Kumpulkan ✓';
+    submitBtn.innerHTML = status === 'Late' ? 'Kumpulkan (Terlambat)' : 'Kumpulkan ✓';
     submitBtn.setAttribute('data-file', file.name);
   }
 }
