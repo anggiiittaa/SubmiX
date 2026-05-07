@@ -1,108 +1,141 @@
 <!DOCTYPE html>
 <html lang="id">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Submission Experience | Student Dashboard</title>
-
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kumpul.in — Platform Tugas Gamifikasi</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=DM+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <script src="https://unpkg.com/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
 </head>
-
 <body>
 
-    <div id="notif-container"></div>
-
-    <div class="app-wrapper">
-
-        <!-- TOP NAVIGATION -->
-        <nav class="navbar">
-            <div class="nav-left">
-                <div class="logo">
-                    <span class="logo-text">Sx</span>
-                </div>
-                <div class="nav-titles">
-                    <h1>Kumpul.in</h1>
-                    <p id="live-clock">Memuat waktu...</p>
-                </div>
-            </div>
-
-            <div class="nav-right">
-                <div class="user-pill">
-                    <span class="pill-label">XP</span>
-                    <span id="header-xp">1,240</span>
-
-                    <div class="v-divider"></div>
-
-                    <span class="pill-label">LVL</span>
-                    <span id="header-level">4</span>
-                </div>
-            </div>
-        </nav>
-
-        <!-- MAIN GRID -->
-        <div class="main-grid">
-
-            <!-- LEFT SIDEBAR -->
-            <aside class="sidebar-left">
-                <div class="card profile-card">
-                    <h3>Profile Progress</h3>
-
-                    <div class="lvl-display">
-                        <span class="lvl-tag">
-                            Lv. <span id="display-level">4</span>
-                        </span>
-                        <span id="display-xp" class="xp-val">1,240 XP</span>
-                    </div>
-
-                    <div class="progress-box">
-                        <div class="progress-bg">
-                            <div id="xp-bar" class="progress-fill"></div>
-                        </div>
-                        <p class="next-lvl">
-                            Next level in <span id="xp-to-next">60</span> XP
-                        </p>
-                    </div>
-                </div>
-
-                <div class="card badge-card">
-                    <h3>My Badges</h3>
-                    <div id="badge-grid" class="badge-grid">
-                        <!-- Badges via JS -->
-                    </div>
-                </div>
-            </aside>
-
-            <!-- CENTER CONTENT -->
-            <main class="task-feed">
-                <div class="section-header">
-                    <h2>Active Tasks</h2>
-                    <span id="task-count" class="chip">3 Tasks Remaining</span>
-                </div>
-
-                <div id="task-list" class="task-stack">
-                    <!-- Task Cards via JS -->
-                </div>
-            </main>
-
-            <!-- RIGHT SIDEBAR -->
-            <aside class="sidebar-right">
-                <div class="card leaderboard-card">
-                    <div class="card-header">
-                        <h3>Leaderboard</h3>
-                    </div>
-
-                    <div id="leader-list" class="leader-stack">
-                        <!-- Leaderboard via JS -->
-                    </div>
-                </div>
-            </aside>
-
-        </div>
+  <!-- ===================== LOGIN PAGE ===================== -->
+  <div id="login-page" class="page active">
+    <div class="login-bg">
+      <div class="blob blob-1"></div>
+      <div class="blob blob-2"></div>
+      <div class="blob blob-3"></div>
     </div>
+    <div class="login-container">
+      <div class="login-brand">
+        <div class="brand-logo">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="8" height="8" rx="2" fill="white"/><rect x="13" y="3" width="8" height="8" rx="2" fill="white" opacity="0.7"/><rect x="3" y="13" width="8" height="8" rx="2" fill="white" opacity="0.7"/><rect x="13" y="13" width="8" height="8" rx="2" fill="white" opacity="0.4"/></svg>
+        </div>
+        <h1 class="brand-name">Kumpul<span class="brand-dot">.in</span></h1>
+      </div>
+      <div class="login-headline">
+        <h2>Platform Pengumpulan Tugas<br><span class="gradient-text">Berbasis Gamifikasi</span></h2>
+        <p>Kumpulkan tugas lebih awal, dapatkan XP, dan jadilah yang terbaik di kelasmu.</p>
+      </div>
+      <div class="login-stats">
+        <div class="stat-chip">
+          <span class="stat-num gradient-text">15 XP</span>
+          <span class="stat-lbl">Early Bonus</span>
+        </div>
+        <div class="stat-chip">
+          <span class="stat-num" style="color:#10b981">92%</span>
+          <span class="stat-lbl">On-Time Rate</span>
+        </div>
+        <div class="stat-chip">
+          <span class="stat-num gradient-text">500+</span>
+          <span class="stat-lbl">Mahasiswa Aktif</span>
+        </div>
+      </div>
+      <div class="login-card">
+        <h3>Pilih Peran Anda</h3>
+        <p class="login-sub">Masuk untuk memulai petualangan belajarmu.</p>
+        <div class="role-buttons">
+          <button class="role-btn role-mahasiswa" onclick="login('mahasiswa')">
+            <div class="role-icon">🎓</div>
+            <div class="role-info">
+              <span class="role-title">Mahasiswa</span>
+              <span class="role-desc">Kumpulkan tugas & kejar ranking.</span>
+            </div>
+            <span class="role-arrow">→</span>
+          </button>
+          <button class="role-btn role-dosen" onclick="login('dosen')">
+            <div class="role-icon">🏫</div>
+            <div class="role-info">
+              <span class="role-title">Dosen</span>
+              <span class="role-desc">Buat tugas & pantau statistik.</span>
+            </div>
+            <span class="role-arrow">→</span>
+          </button>
+        </div>
+        <p class="login-footer">Belum punya akun? <a href="#">Hubungi Admin Fakultas</a></p>
+      </div>
+    </div>
+  </div>
 
-    <script src="script.js"></script>
+  <!-- ===================== APP PAGE ===================== -->
+  <div id="app-page" class="page">
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+      <div class="nav-brand">
+        <div class="brand-logo small">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="8" height="8" rx="2" fill="white"/><rect x="13" y="3" width="8" height="8" rx="2" fill="white" opacity="0.7"/><rect x="3" y="13" width="8" height="8" rx="2" fill="white" opacity="0.7"/><rect x="13" y="13" width="8" height="8" rx="2" fill="white" opacity="0.4"/></svg>
+        </div>
+        <span class="brand-name">Kumpul<span class="brand-dot">.in</span></span>
+      </div>
+      <div class="nav-links">
+        <button class="logout-btn" onclick="logout()">Keluar</button>
+      </div>
+      <div class="nav-user">
+        <div class="nav-user-info">
+          <span id="nav-username" class="nav-name">Azarine</span>
+          <span id="nav-role" class="nav-role">mahasiswa</span>
+        </div>
+        <img id="nav-avatar" src="https://api.dicebear.com/7.x/avataaars/svg?seed=Azarine" class="nav-avatar" alt="avatar" />
+      </div>
+    </nav>
+
+    <!-- MAIN -->
+    <main class="main-content">
+      <div id="dashboard-mahasiswa" class="dashboard"></div>
+      <div id="dashboard-dosen" class="dashboard" style="display:none"></div>
+    </main>
+
+    <footer class="footer">© 2024 Kumpul.in — Platform Pengumpulan Tugas Gamifikasi</footer>
+  </div>
+
+  <!-- ===================== TOAST ===================== -->
+  <div id="toast" class="toast hidden">
+    <div class="toast-icon-wrap"><span id="toast-icon"></span></div>
+    <div class="toast-body">
+      <p id="toast-title" class="toast-title"></p>
+      <p id="toast-msg" class="toast-msg"></p>
+    </div>
+    <button class="toast-close" onclick="closeToast()">✕</button>
+  </div>
+
+  <!-- ===================== MODAL TUGAS BARU ===================== -->
+  <div id="modal-overlay" class="modal-overlay hidden" onclick="closeModal(event)">
+    <div class="modal-card" onclick="event.stopPropagation()">
+      <h3 class="modal-title">Buat Tugas Baru</h3>
+      <p class="modal-sub">Tugas akan otomatis muncul di dashboard mahasiswa.</p>
+      <div class="form-group">
+        <label>Nama Tugas</label>
+        <input id="f-title" type="text" placeholder="Contoh: Lab 1: React Basics" />
+      </div>
+      <div class="form-group">
+        <label>Mata Kuliah</label>
+        <input id="f-subject" type="text" placeholder="Contoh: Pemrograman Web" />
+      </div>
+      <div class="form-group">
+        <label>Deadline</label>
+        <input id="f-deadline" type="datetime-local" />
+      </div>
+      <div class="form-group">
+        <label>Deskripsi</label>
+        <textarea id="f-desc" rows="3" placeholder="Deskripsi singkat tugas..."></textarea>
+      </div>
+      <button class="btn-gradient full" onclick="submitNewTask()">Publish Tugas 🚀</button>
+      <button class="btn-ghost" onclick="document.getElementById('modal-overlay').classList.add('hidden')">Batal</button>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
 </body>
-
 </html>
