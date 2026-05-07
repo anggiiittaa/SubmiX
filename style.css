@@ -1,0 +1,343 @@
+:root {
+    --primary: #4f46e5;
+    --secondary: #7c3aed;
+    --success: #10b981;
+    --danger: #ef4444;
+    --warning: #f59e0b;
+
+    --bg-main: #f8fafc;
+    --card-bg: #ffffff;
+
+    --text-main: #1e293b;
+    --text-soft: #64748b;
+
+    --gradient-primary: linear-gradient(135deg, #4f46e5, #7c3aed);
+    --gradient-success: linear-gradient(135deg, #10b981, #34d399);
+
+    --shadow-soft: 0 4px 10px rgba(0,0,0,0.05);
+    --shadow-hover: 0 10px 25px rgba(79,70,229,0.15);
+}
+
+/* RESET */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background: linear-gradient(180deg, #f8fafc, #eef2ff);
+    color: var(--text-main);
+}
+
+.app-wrapper {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+/* NAVBAR */
+.navbar {
+    background: var(--card-bg);
+    padding: 1.2rem 2rem;
+    border-radius: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: var(--shadow-soft);
+    margin-bottom: 2rem;
+    border: 1px solid #e2e8f0;
+}
+
+.nav-left {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.logo {
+    background: var(--gradient-primary);
+    color: white;
+    padding: 10px 14px;
+    border-radius: 12px;
+    font-weight: 800;
+}
+
+.nav-titles h1 {
+    font-family: 'Outfit';
+    font-size: 1.4rem;
+}
+
+.nav-titles p {
+    font-size: 0.8rem;
+    color: #64748b;
+    font-weight: 500;
+}
+
+.user-pill {
+    background: #f1f5f9;
+    padding: 8px 16px;
+    border-radius: 12px;
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    font-weight: 700;
+}
+
+.pill-label {
+    color: #94a3b8;
+    font-size: 0.7rem;
+}
+
+.v-divider {
+    width: 1px;
+    height: 20px;
+    background: #cbd5e1;
+}
+
+/* GRID */
+.main-grid {
+    display: grid;
+    grid-template-columns: 300px 1fr 300px;
+    gap: 1.5rem;
+    align-items: start;
+}
+
+/* CARD */
+.card {
+    background: var(--card-bg);
+    padding: 1.5rem;
+    border-radius: 20px;
+    box-shadow: var(--shadow-soft);
+    margin-bottom: 1.5rem;
+    transition: 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-hover);
+}
+
+h3 {
+    font-family: 'Outfit';
+    font-size: 1.1rem;
+    margin-bottom: 1rem;
+}
+
+/* TASK */
+.task-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.task-card {
+    border-left: 6px solid var(--primary);
+    background: linear-gradient(135deg, #ffffff, #f8fafc);
+    position: relative;
+}
+
+.task-card h4 {
+    font-family: 'Outfit';
+    font-size: 1.1rem;
+    margin-bottom: 5px;
+}
+
+.task-meta {
+    font-size: 0.8rem;
+    color: #64748b;
+    margin-bottom: 15px;
+}
+
+.task-card:hover {
+    transform: translateY(-6px) scale(1.01);
+    box-shadow: 0 15px 30px rgba(79,70,229,0.2);
+}
+
+/* UPLOAD */
+.upload-area {
+    border: 2px dashed #cbd5e1;
+    padding: 15px;
+    border-radius: 12px;
+    text-align: center;
+    cursor: pointer;
+    margin-bottom: 10px;
+    font-size: 0.85rem;
+    transition: 0.3s;
+    background: #f8fafc;
+}
+
+.upload-area:hover {
+    border-color: var(--primary);
+    background: #eef2ff;
+    transform: scale(1.02);
+}
+
+/* BUTTON */
+.btn-submit {
+    width: 100%;
+    padding: 12px;
+    background: var(--gradient-primary);
+    color: white;
+    border: none;
+    border-radius: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.btn-submit:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(79,70,229,0.3);
+}
+
+.btn-submit:disabled {
+    background: #cbd5e1;
+    cursor: not-allowed;
+}
+
+/* PROGRESS */
+.progress-bg {
+    background: #e2e8f0;
+    height: 12px;
+    border-radius: 10px;
+    overflow: hidden;
+    margin: 10px 0;
+}
+
+.progress-fill {
+    background: var(--gradient-primary);
+    height: 100%;
+    transition: 1s;
+    box-shadow: 0 0 10px rgba(79,70,229,0.5);
+}
+
+/* LEADERBOARD */
+.leader-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px;
+    border-radius: 12px;
+    margin-bottom: 6px;
+    transition: 0.3s;
+}
+
+.leader-item:hover {
+    background: #eef2ff;
+}
+
+.top-3 {
+    background: linear-gradient(135deg, #eef2ff, #f5f3ff);
+    border: 1px solid #e0e7ff;
+}
+
+.you {
+    border: 2px solid #4f46e5;
+    background: #eef2ff;
+}
+
+/* NOTIF */
+#notif-container {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 999;
+}
+
+.notif {
+    background: white;
+    padding: 15px;
+    border-radius: 12px;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+    border-left: 5px solid var(--primary);
+    margin-bottom: 10px;
+    animation: slideIn 0.4s ease;
+}
+
+/* BADGE */
+.badge-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.badge-item {
+    background: linear-gradient(135deg, #ffffff, #eef2ff);
+    padding: 10px;
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    border: 1px solid #e2e8f0;
+    transition: 0.3s;
+}
+
+.badge-item:hover {
+    transform: translateY(-4px) scale(1.05);
+    box-shadow: var(--shadow-hover);
+}
+
+.badge-icon {
+    font-size: 1.6rem;
+}
+
+.badge-text {
+    font-size: 0.7rem;
+    font-weight: 700;
+    color: var(--primary);
+    text-transform: uppercase;
+}
+
+/* STATUS */
+.status-top {
+    position: absolute;
+    top: 15px;
+    right: 25px;
+    padding: 6px 12px;
+    border-radius: 999px;
+    font-size: 0.7rem;
+    font-weight: 700;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+.status-top.early {
+    background: #dcfce7;
+    color: #16a34a;
+}
+
+.status-top.ontime {
+    background: #fef3c7;
+    color: #d97706;
+}
+
+.status-top.late {
+    background: #fee2e2;
+    color: #dc2626;
+}
+
+/* ANIMATION */
+.progress-fill {
+    background: linear-gradient(90deg, #4f46e5, #7c3aed, #22c55e);
+    background-size: 200% 200%;
+    animation: gradientMove 3s ease infinite;
+}
+
+@keyframes gradientMove {
+    0% { background-position: 0% }
+    100% { background-position: 100% }
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateX(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}

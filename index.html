@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Submission Experience | Student Dashboard</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div id="notif-container"></div>
+
+    <div class="app-wrapper">
+
+        <!-- TOP NAVIGATION -->
+        <nav class="navbar">
+            <div class="nav-left">
+                <div class="logo">
+                    <span class="logo-text">Sx</span>
+                </div>
+                <div class="nav-titles">
+                    <h1>SubmiX</h1>
+                    <p id="live-clock">Memuat waktu...</p>
+                </div>
+            </div>
+
+            <div class="nav-right">
+                <div class="user-pill">
+                    <span class="pill-label">XP</span>
+                    <span id="header-xp">1,240</span>
+
+                    <div class="v-divider"></div>
+
+                    <span class="pill-label">LVL</span>
+                    <span id="header-level">4</span>
+                </div>
+            </div>
+        </nav>
+
+        <!-- MAIN GRID -->
+        <div class="main-grid">
+
+            <!-- LEFT SIDEBAR -->
+            <aside class="sidebar-left">
+                <div class="card profile-card">
+                    <h3>Profile Progress</h3>
+
+                    <div class="lvl-display">
+                        <span class="lvl-tag">
+                            Lv. <span id="display-level">4</span>
+                        </span>
+                        <span id="display-xp" class="xp-val">1,240 XP</span>
+                    </div>
+
+                    <div class="progress-box">
+                        <div class="progress-bg">
+                            <div id="xp-bar" class="progress-fill"></div>
+                        </div>
+                        <p class="next-lvl">
+                            Next level in <span id="xp-to-next">60</span> XP
+                        </p>
+                    </div>
+                </div>
+
+                <div class="card badge-card">
+                    <h3>My Badges</h3>
+                    <div id="badge-grid" class="badge-grid">
+                        <!-- Badges via JS -->
+                    </div>
+                </div>
+            </aside>
+
+            <!-- CENTER CONTENT -->
+            <main class="task-feed">
+                <div class="section-header">
+                    <h2>Active Tasks</h2>
+                    <span id="task-count" class="chip">3 Tasks Remaining</span>
+                </div>
+
+                <div id="task-list" class="task-stack">
+                    <!-- Task Cards via JS -->
+                </div>
+            </main>
+
+            <!-- RIGHT SIDEBAR -->
+            <aside class="sidebar-right">
+                <div class="card leaderboard-card">
+                    <div class="card-header">
+                        <h3>Leaderboard</h3>
+                    </div>
+
+                    <div id="leader-list" class="leader-stack">
+                        <!-- Leaderboard via JS -->
+                    </div>
+                </div>
+            </aside>
+
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
