@@ -1,12 +1,12 @@
 // ===================== STATE =====================
 const state = {
-  isLoggedIn: false,
-  role: 'mahasiswa',
+  isLoggedIn: localStorage.getItem('isLoggedIn') === 'true' || false,
+  role: localStorage.getItem('role') || 'mahasiswa',
   user: {
     id: 'user-001',
     name: 'Azarine',
-    email: 'azarine@kumpul.in',
-    role: 'mahasiswa',
+    email: localStorage.getItem('email') || 'azarine@kumpul.in',
+    role: localStorage.getItem('role') || 'mahasiswa',
     xp: 1250,
     level: 5,
     badges: ['early-bird'],
@@ -41,6 +41,10 @@ const state = {
   toastTimer: null,
   clockTimer: null
 };
+
+if (state.isLoggedIn) {
+  setUserFromRole(state.role, state.user.email);
+}
 
 // ===================== DATA =====================
 const XP_RULES = { Early: 15, 'H-1': 10, Deadline: 5, Late: -15 };
@@ -111,18 +115,47 @@ function formatTime(d) {
   return d.toTimeString().slice(0, 8);
 }
 
-// ===================== AUTH =====================
-function login(role) {
+function normalizeNamePart(value) {
+  return value
+    .replace(/[^a-zA-Z0-9]/g, ' ')
+    .trim()
+    .replace(/\s+/g, ' ')
+    .split(' ')
+    .filter(Boolean)
+    .map(part => part.charAt(0).toUpperCase() + part.slice(1).toLowerCase())
+    .join(' ');
+}
+
+function setUserFromRole(role, email = state.user.email) {
   state.role = role;
   state.user.role = role;
+  state.user.email = email;
+
+  const localPart = String(email || '').split('@')[0] || 'User';
+  const baseName = normalizeNamePart(localPart.split('.')[0] || localPart);
+
   if (role === 'dosen') {
-    state.user.name = 'Dr. Satrio Purnomo';
-    state.user.avatar = 'https://api.dicebear.com/7.x/avataaars/svg?seed=Satrio';
+    state.user.name = `${baseName} S.Kom`;
+    state.user.avatar = `https://api.dicebear.com/7.x/avataaars/svg?seed=${encodeURIComponent(baseName)}`;
   } else {
-    state.user.name = 'Azarine';
-    state.user.avatar = 'https://api.dicebear.com/7.x/avataaars/svg?seed=Azarine';
+    state.user.name = baseName;
+    state.user.avatar = `https://api.dicebear.com/7.x/avataaars/svg?seed=${encodeURIComponent(baseName)}`;
   }
+}
+
+// ===================== AUTH =====================
+function login(role, email) {
+  setUserFromRole(role, email);
   state.isLoggedIn = true;
+  localStorage.setItem('isLoggedIn', 'true');
+  localStorage.setItem('role', role);
+  localStorage.setItem('email', email || state.user.email);
+
+  // Redirect to index.html if on login page
+  if (window.location.pathname.includes('login.html')) {
+    window.location.href = 'index.html';
+    return;
+  }
 
   document.getElementById('login-page').classList.remove('active');
   document.getElementById('app-page').classList.add('active');
@@ -155,14 +188,39 @@ function login(role) {
   showToast(`Berhasil masuk sebagai ${role === 'dosen' ? 'Dosen' : 'Mahasiswa'}`, 'success');
 }
 
+function handleLogin(event) {
+  event.preventDefault();
+  const email = document.getElementById('email').value;
+  const password = document.getElementById('password').value;
+
+  // Simple validation: password must be at least 6 characters
+  if (password.length < 6) {
+    showToast('Password minimal 6 karakter', 'error');
+    return;
+  }
+
+  // Determine role based on email
+  let role;
+  if (email.endsWith('@students.com')) {
+    role = 'mahasiswa';
+  } else if (email.includes('@')) {
+    role = 'dosen';
+  } else {
+    showToast('Email tidak valid', 'error');
+    return;
+  }
+
+  // For demo, accept any password
+  login(role, email);
+}
+
 function logout() {
   state.isLoggedIn = false;
+  localStorage.removeItem('isLoggedIn');
+  localStorage.removeItem('role');
   if (state.clockTimer) clearInterval(state.clockTimer);
-  document.getElementById('app-page').classList.remove('active');
-  document.getElementById('login-page').classList.add('active');
-  document.getElementById('dashboard-mahasiswa').innerHTML = '';
-  document.getElementById('dashboard-dosen').innerHTML = '';
-  showToast('Berhasil keluar akun', 'info');
+  // Redirect to login.html
+  window.location.href = 'login.html';
 }
 
 // ===================== TOAST =====================
@@ -170,8 +228,8 @@ function showToast(message, type = 'success') {
   if (state.toastTimer) clearTimeout(state.toastTimer);
 
   const toast = document.getElementById('toast');
-  const icons = { success: '✅', xp: '⭐', info: 'ℹ️' };
-  const titles = { success: 'BERHASIL', xp: 'XP GAINED!', info: 'INFO' };
+  const icons = { success: '✅', xp: '⭐', info: 'ℹ️', error: '❌' };
+  const titles = { success: 'BERHASIL', xp: 'XP GAINED!', info: 'INFO', error: 'ERROR' };
 
   document.getElementById('toast-icon').textContent = icons[type];
   document.getElementById('toast-title').textContent = titles[type];

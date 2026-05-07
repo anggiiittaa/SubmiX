@@ -10,64 +10,6 @@
 </head>
 <body>
 
-  <!-- ===================== LOGIN PAGE ===================== -->
-  <div id="login-page" class="page active">
-    <div class="login-bg">
-      <div class="blob blob-1"></div>
-      <div class="blob blob-2"></div>
-      <div class="blob blob-3"></div>
-    </div>
-    <div class="login-container">
-      <div class="login-brand">
-        <div class="brand-logo">
-          <svg width="28" height="28" viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="8" height="8" rx="2" fill="white"/><rect x="13" y="3" width="8" height="8" rx="2" fill="white" opacity="0.7"/><rect x="3" y="13" width="8" height="8" rx="2" fill="white" opacity="0.7"/><rect x="13" y="13" width="8" height="8" rx="2" fill="white" opacity="0.4"/></svg>
-        </div>
-        <h1 class="brand-name">Kumpul<span class="brand-dot">.in</span></h1>
-      </div>
-      <div class="login-headline">
-        <h2>Platform Pengumpulan Tugas<br><span class="gradient-text">Berbasis Gamifikasi</span></h2>
-        <p>Kumpulkan tugas lebih awal, dapatkan XP, dan jadilah yang terbaik di kelasmu.</p>
-      </div>
-      <div class="login-stats">
-        <div class="stat-chip">
-          <span class="stat-num gradient-text">15 XP</span>
-          <span class="stat-lbl">Early Bonus</span>
-        </div>
-        <div class="stat-chip">
-          <span class="stat-num" style="color:#10b981">92%</span>
-          <span class="stat-lbl">On-Time Rate</span>
-        </div>
-        <div class="stat-chip">
-          <span class="stat-num gradient-text">500+</span>
-          <span class="stat-lbl">Mahasiswa Aktif</span>
-        </div>
-      </div>
-      <div class="login-card">
-        <h3>Pilih Peran Anda</h3>
-        <p class="login-sub">Masuk untuk memulai petualangan belajarmu.</p>
-        <div class="role-buttons">
-          <button class="role-btn role-mahasiswa" onclick="login('mahasiswa')">
-            <div class="role-icon">🎓</div>
-            <div class="role-info">
-              <span class="role-title">Mahasiswa</span>
-              <span class="role-desc">Kumpulkan tugas & kejar ranking.</span>
-            </div>
-            <span class="role-arrow">→</span>
-          </button>
-          <button class="role-btn role-dosen" onclick="login('dosen')">
-            <div class="role-icon">🏫</div>
-            <div class="role-info">
-              <span class="role-title">Dosen</span>
-              <span class="role-desc">Buat tugas & pantau statistik.</span>
-            </div>
-            <span class="role-arrow">→</span>
-          </button>
-        </div>
-        <p class="login-footer">Belum punya akun? <a href="#">Hubungi Admin Fakultas</a></p>
-      </div>
-    </div>
-  </div>
-
   <!-- ===================== APP PAGE ===================== -->
   <div id="app-page" class="page">
 
@@ -97,7 +39,7 @@
       <div id="dashboard-dosen" class="dashboard" style="display:none"></div>
     </main>
 
-    <footer class="footer">© 2024 Kumpul.in — Platform Pengumpulan Tugas Gamifikasi</footer>
+    <footer class="footer">© 2026 Kumpul.in — Platform Pengumpulan Tugas Gamifikasi</footer>
   </div>
 
   <!-- ===================== TOAST ===================== -->
@@ -137,5 +79,26 @@
   </div>
 
   <script src="app.js"></script>
+  <script>
+    // Check if user is logged in, if not redirect to login.html
+    if (!state.isLoggedIn) {
+      window.location.href = 'login.html';
+    } else {
+      // Initialize the app if logged in
+      document.getElementById('app-page').classList.add('active');
+      document.getElementById('nav-username').textContent = state.user.name;
+      document.getElementById('nav-role').textContent = state.role;
+      document.getElementById('nav-avatar').src = state.user.avatar;
+      if (state.role === 'mahasiswa') {
+        document.getElementById('dashboard-mahasiswa').style.display = '';
+        document.getElementById('dashboard-dosen').style.display = 'none';
+        renderMahasiswaDashboard();
+      } else {
+        document.getElementById('dashboard-mahasiswa').style.display = 'none';
+        document.getElementById('dashboard-dosen').style.display = '';
+        renderDosenDashboard();
+      }
+    }
+  </script>
 </body>
 </html>

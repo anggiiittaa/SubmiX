@@ -1,57 +1,82 @@
 <!DOCTYPE html>
 <html lang="id">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Submission Experience | Student Dashboard</title>
-
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login - Kumpul.in</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=DM+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <script src="https://unpkg.com/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
 </head>
-
 <body>
-    <!-- LOGIN STUDENT -->
-    <div class="auth-card student-card">
-        <div class="auth-header">
-            <h1>Login Student</h1>
-            <p>Masuk untuk mengumpulkan tugas</p>
-        </div>
 
-        <form>
-            <div class="input-group">
-                <label>Email/NIM</label>
-                <input type="text" placeholder="Masukkan email atau NIM">
-            </div>
-
-            <div class="input-group">
-                <label>Password</label>
-                <input type="password" placeholder="Masukkan password">
-            </div>
-
-            <button class="login-btn">Login Student</button>
-        </form>
+  <!-- ===================== LOGIN PAGE ===================== -->
+  <div id="login-page" class="page active">
+    <div class="login-bg">
+      <div class="blob blob-1"></div>
+      <div class="blob blob-2"></div>
+      <div class="blob blob-3"></div>
     </div>
-
-    <!-- LOGIN GURU -->
-    <div class="auth-card teacher-card">
-        <div class="auth-header">
-            <h1>Login Guru</h1>
-            <p>Masuk untuk mengelola tugas mahasiswa</p>
+    <div class="login-container">
+      <div class="login-brand">
+        <div class="brand-logo">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="8" height="8" rx="2" fill="white"/><rect x="13" y="3" width="8" height="8" rx="2" fill="white" opacity="0.7"/><rect x="3" y="13" width="8" height="8" rx="2" fill="white" opacity="0.7"/><rect x="13" y="13" width="8" height="8" rx="2" fill="white" opacity="0.4"/></svg>
         </div>
-
-        <form>
-            <div class="input-group">
-                <label>Email/Username</label>
-                <input type="text" placeholder="Masukkan email atau username">
-            </div>
-
-            <div class="input-group">
-                <label>Password</label>
-                <input type="password" placeholder="Masukkan password">
-            </div>
-
-            <button class="login-btn">Login Guru</button>
+        <h1 class="brand-name">Kumpul<span class="brand-dot">.in</span></h1>
+      </div>
+      <div class="login-headline">
+        <h2>Platform Pengumpulan Tugas<br><span class="gradient-text">Berbasis Gamifikasi</span></h2>
+        <p>Kumpulkan tugas lebih awal, dapatkan XP, dan jadilah yang terbaik di kelasmu.</p>
+      </div>
+      <div class="login-stats">
+        <div class="stat-chip">
+          <span class="stat-num gradient-text">15 XP</span>
+          <span class="stat-lbl">Early Bonus</span>
+        </div>
+        <div class="stat-chip">
+          <span class="stat-num" style="color:#10b981">92%</span>
+          <span class="stat-lbl">On-Time Rate</span>
+        </div>
+        <div class="stat-chip">
+          <span class="stat-num gradient-text">500+</span>
+          <span class="stat-lbl">Mahasiswa Aktif</span>
+        </div>
+      </div>
+      <div class="login-card">
+        <h3>Masuk ke Akun Anda</h3>
+        <p class="login-sub">Masukkan email dan password untuk melanjutkan.</p>
+        <form id="login-form" onsubmit="handleLogin(event)">
+          <div class="form-group">
+            <label for="email">Email</label>
+            <input type="email" id="email" placeholder="Masukkan email Anda" required />
+          </div>
+          <div class="form-group">
+            <label for="password">Password</label>
+            <input type="password" id="password" placeholder="Masukkan password" required />
+          </div>
+          <button type="submit" class="btn-gradient full">Masuk 🚀</button>
         </form>
+        <p class="login-footer">Belum punya akun? <a href="#">Hubungi Admin Fakultas</a></p>
+      </div>
     </div>
+  </div>
+
+  <!-- ===================== TOAST ===================== -->
+  <div id="toast" class="toast hidden">
+    <div class="toast-icon-wrap"><span id="toast-icon"></span></div>
+    <div class="toast-body">
+      <p id="toast-title" class="toast-title"></p>
+      <p id="toast-msg" class="toast-msg"></p>
+    </div>
+    <button class="toast-close" onclick="closeToast()">✕</button>
+  </div>
+
+  <script src="app.js"></script>
+  <script>
+    // Check if user is already logged in, if yes redirect to index.html
+    if (state.isLoggedIn) {
+      window.location.href = 'index.html';
+    }
+  </script>
 </body>
+</html>
